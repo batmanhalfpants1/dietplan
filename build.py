@@ -4,7 +4,7 @@
 Usage:  python3 build.py [plan.json] [outdir]
 Output: <outdir>/<slug>/meals.ics, <outdir>/<slug>/index.html, <outdir>/index.html
 """
-import json, sys, html, pathlib, datetime as dt
+import json, sys, html, pathlib, re, datetime as dt
 from zoneinfo import ZoneInfo
 
 PLAN = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "plan.json")
@@ -89,7 +89,8 @@ def vevent(uid, start: dt.datetime, minutes, summary, desc, rrule=None, alerts=(
 # ---------- build events ----------
 start = dt.date.fromisoformat(plan["start_date"])
 UNTIL = until_utc(plan.get("end_date"))
-ev: list[str] = []
+ev: list[str] = []      # meals + drink course  -> meals.ics
+evw: list[str] = []     # water + walk + wind-down -> wellness.ics
 slots = {s["id"]: s for s in plan["slots"]}
 
 for i, m in enumerate(plan["meals"]):
@@ -123,7 +124,7 @@ if dc:
 w = plan.get("water")
 if w:
     for j, t in enumerate(w["times"], 1):
-        ev += vevent(f"water-{j}", local(start, t), 5,
+        evw += vevent(f"water-{j}", local(start, t), 5,
                      f"💧 Water {j}/{len(w['times'])} · {w['ml']} ml",
                      f"Goal today: {w['goal']}. Sip, don't chug.",
                      rrule=f"FREQ=DAILY{UNTIL}", alerts=[0])
@@ -131,37 +132,51 @@ if w:
 for key, emoji in (("walk", "🚶"), ("winddown", "🌙")):
     x = plan.get(key)
     if x:
-        ev += vevent(key, local(start, x["time"]), x.get("minutes", 30),
+        evw += vevent(key, local(start, x["time"]), x.get("minutes", 30),
                      f"{emoji} {x['label']}", x["details"],
                      rrule=f"FREQ=DAILY{UNTIL}", alerts=x.get("alerts_min_before", [0]))
 
-cal = ["BEGIN:VCALENDAR", "VERSION:2.0",
-       "PRODID:-//meal-sync//plan.json//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-       f"X-WR-CALNAME:{esc(plan['calendar_name'])}",
-       f"X-WR-CALDESC:{esc(plan.get('calendar_desc', ''))}",
-       f"X-WR-TIMEZONE:{TZ}",
-       "X-APPLE-CALENDAR-COLOR:#34C759",
-       "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H",
-       "BEGIN:VTIMEZONE", f"TZID:{TZ}", "BEGIN:STANDARD",
-       "DTSTART:19700101T000000", "TZOFFSETFROM:+0530", "TZOFFSETTO:+0530",
-       "TZNAME:IST", "END:STANDARD", "END:VTIMEZONE",
-       *ev, "END:VCALENDAR"]
-ics = "\r\n".join(fold(l) for l in cal) + "\r\n"
+def make_cal(name, desc, events, color):
+    cal = ["BEGIN:VCALENDAR", "VERSION:2.0",
+           "PRODID:-//meal-sync//plan.json//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+           f"X-WR-CALNAME:{esc(name)}", f"X-WR-CALDESC:{esc(desc)}",
+           f"X-WR-TIMEZONE:{TZ}", f"X-APPLE-CALENDAR-COLOR:{color}",
+           "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H",
+           "BEGIN:VTIMEZONE", f"TZID:{TZ}", "BEGIN:STANDARD",
+           "DTSTART:19700101T000000", "TZOFFSETFROM:+0530", "TZOFFSETTO:+0530",
+           "TZNAME:IST", "END:STANDARD", "END:VTIMEZONE",
+           *events, "END:VCALENDAR"]
+    return "\r\n".join(fold(l) for l in cal) + "\r\n"
+
 
 # ---------- write site ----------
 slug = plan["slug"]
 d = OUT / slug
 d.mkdir(parents=True, exist_ok=True)
-(d / "meals.ics").write_text(ics, encoding="utf-8", newline="")
+(d / "meals.ics").write_text(
+    make_cal(plan["calendar_name"], plan.get("calendar_desc", ""), ev, "#34C759"),
+    encoding="utf-8", newline="")
+if evw:
+    (d / "wellness.ics").write_text(
+        make_cal(plan.get("wellness_name", "Water & Walk"),
+                 plan.get("wellness_desc", "Water, walk and sleep reminders"), evw, "#32ADE6"),
+        encoding="utf-8", newline="")
 
 base = plan["base_url"].rstrip("/")           # https://user.github.io/repo
-https_url = f"{base}/{slug}/meals.ics"
-webcal_url = "webcal://" + https_url.split("://", 1)[1]
+def urls(fn):
+    https = f"{base}/{slug}/{fn}"
+    return "webcal://" + https.split("://", 1)[1], https
+w1, h1 = urls("meals.ics")
+w2, h2 = urls("wellness.ics")
 page = pathlib.Path(__file__).with_name("landing.html").read_text(encoding="utf-8")
+if not evw:
+    page = re.sub(r"<!--W-->.*?<!--/W-->", "", page, flags=re.S)
 page = (page.replace("{{TITLE}}", html.escape(plan["calendar_name"]))
-            .replace("{{WEBCAL}}", webcal_url).replace("{{HTTPS}}", https_url)
+            .replace("{{WEBCAL}}", w1).replace("{{HTTPS}}", h1)
+            .replace("{{WEBCAL2}}", w2).replace("{{HTTPS2}}", h2)
             .replace("{{GREETING}}", html.escape(plan.get("greeting", ""))))
 (d / "index.html").write_text(page, encoding="utf-8")
 (OUT / "index.html").write_text("<!doctype html><meta name=robots content=noindex><title>.</title>", encoding="utf-8")
-print(f"built {len(ev)} lines of events -> {d/'meals.ics'}  ({ics.count('BEGIN:VEVENT')} events)")
-print("subscribe:", webcal_url)
+print(f"meals.ics: {sum(1 for l in ev if l=='BEGIN:VEVENT')} events | wellness.ics: {sum(1 for l in evw if l=='BEGIN:VEVENT')} events")
+print("subscribe 1:", w1)
+print("subscribe 2:", w2)

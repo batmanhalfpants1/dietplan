@@ -1,6 +1,6 @@
 {
-  "calendar_name": "Daily Meals & Wellness",
-  "calendar_desc": "Meal, drink, water and walk reminders",
+  "calendar_name": "Daily Meals",
+  "calendar_desc": "Meals and the 3-day drink",
   "greeting": "Your daily meal and wellness reminders. Subscribe once and they stay in sync.",
   "timezone": "Asia/Kolkata",
   "uid_domain": "meal-sync",
@@ -133,5 +133,7 @@
     "time": "18:00",
     "minutes": 30,
     "details": "30 minutes, easy pace."
-  }
+  },
+  "wellness_name": "Water & Walk",
+  "wellness_desc": "Water nudges and daily walk"
 }
