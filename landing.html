@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{TITLE}}</title>
+<style>
+  :root{color-scheme:light dark;--g:#34c759;--bg:#f6f7f9;--card:#fff;--tx:#1c1c1e;--mu:#6b7280}
+  @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--mu:#9a9aa0}}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:24px 16px}
+  main{max-width:460px;margin:0 auto}
+  .card{background:var(--card);border-radius:20px;padding:22px;margin-bottom:16px}
+  h1{font-size:22px;margin:0 0 6px}p{margin:0 0 10px;color:var(--mu)}
+  .btn{display:block;text-align:center;background:var(--g);color:#fff;font-weight:700;font-size:18px;padding:16px;border-radius:14px;text-decoration:none;margin:16px 0 4px}
+  ol{padding-left:20px;margin:8px 0 0}li{margin:8px 0}
+  code{display:block;word-break:break-all;background:rgba(127,127,127,.15);padding:10px;border-radius:10px;font-size:13px;margin-top:8px;user-select:all}
+  small{color:var(--mu)}
+</style>
+</head>
+<body><main>
+  <div class="card">
+    <h1>{{TITLE}}</h1>
+    <p>{{GREETING}}</p>
+    <a class="btn" href="{{WEBCAL}}">Add to Calendar</a>
+    <small>Tap the button, then tap <b>Subscribe</b> when Calendar asks. That's it.</small>
+  </div>
+  <div class="card">
+    <h1>If the button doesn't open Calendar</h1>
+    <ol>
+      <li>Copy this link: <code>{{HTTPS}}</code></li>
+      <li>Open <b>Calendar</b> → <b>Calendars</b> (bottom) → <b>Add Calendar</b> → <b>Add Subscription Calendar</b>.</li>
+      <li>Paste the link and tap <b>Subscribe</b>. Keep it switched on in the list.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h1>Make sure alerts ring</h1>
+    <ol>
+      <li><b>Settings → Notifications → Calendar</b>: allow notifications, sounds on.</li>
+      <li><b>Settings → Calendar → Accounts → Fetch New Data</b>: set to <b>Every 15 minutes</b> so any changes reach you quickly.</li>
+      <li>If a reminder is silent, check Focus / Do Not Disturb isn't blocking Calendar.</li>
+    </ol>
+  </div>
+</main></body></html>

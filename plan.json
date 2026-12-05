@@ -1,0 +1,137 @@
+{
+  "calendar_name": "Daily Meals & Wellness",
+  "calendar_desc": "Meal, drink, water and walk reminders",
+  "greeting": "Your daily meal and wellness reminders. Subscribe once and they stay in sync.",
+  "timezone": "Asia/Kolkata",
+  "uid_domain": "meal-sync",
+  "slug": "c91e124dd9bae998",
+  "base_url": "https://batmanhalfpants1.github.io/dietplan",
+  "start_date": "2026-12-06",
+  "end_date": null,
+  "slots": [
+    {
+      "id": "breakfast",
+      "label": "Breakfast",
+      "emoji": "🍳",
+      "time": "08:00",
+      "minutes": 30,
+      "alerts_min_before": [
+        0
+      ]
+    },
+    {
+      "id": "lunch",
+      "label": "Lunch",
+      "emoji": "🍛",
+      "time": "12:30",
+      "minutes": 45,
+      "alerts_min_before": [
+        0
+      ]
+    },
+    {
+      "id": "snack",
+      "label": "Evening snack",
+      "emoji": "🥜",
+      "time": "16:30",
+      "minutes": 20,
+      "alerts_min_before": [
+        0
+      ]
+    },
+    {
+      "id": "dinner",
+      "label": "Dinner",
+      "emoji": "🍽️",
+      "time": "21:30",
+      "minutes": 45,
+      "alerts_min_before": [
+        0
+      ]
+    }
+  ],
+  "meals": [
+    {
+      "slot": "breakfast",
+      "days": "MO,WE,FR,SA",
+      "title": "Egg omelette + roti",
+      "protein_g": 22,
+      "details": "1 whole egg + 3 egg whites with onion, tomato and spinach in ½ tsp oil. 1 multigrain roti and 7 almonds on the side."
+    },
+    {
+      "slot": "breakfast",
+      "days": "TU,TH,SU",
+      "title": "Overnight oats + hung curd",
+      "protein_g": 22,
+      "details": "40 g rolled oats + 150 g hung curd + 1 tbsp chia, soaked overnight. Top with 7 almonds and some fruit. No sugar."
+    },
+    {
+      "slot": "lunch",
+      "days": "MO,TU,WE,TH,FR,SA,SU",
+      "title": "Dal + paneer/tofu sabzi",
+      "protein_g": 27,
+      "details": "1 katori dal, 2 multigrain rotis, 70 g low-fat paneer or tofu sabzi (alternate them), big salad, about 1 tsp oil or ghee."
+    },
+    {
+      "slot": "snack",
+      "days": "TU,TH,SU",
+      "title": "2 boiled eggs",
+      "protein_g": 13,
+      "details": "2 boiled eggs (or 1 egg + 2 whites for less fat) with cucumber and a pinch of pepper."
+    },
+    {
+      "slot": "snack",
+      "days": "MO,WE,FR,SA",
+      "title": "Sprouts chaat",
+      "protein_g": 13,
+      "details": "150 g moong sprouts with onion, tomato and lemon, plus 10 g roasted peanuts."
+    },
+    {
+      "slot": "dinner",
+      "days": "MO,TH",
+      "title": "Moong dal + tofu bhurji",
+      "protein_g": 22,
+      "details": "1 katori moong dal, 100 g tofu bhurji with veg, 1 roti, about 1 tsp oil."
+    },
+    {
+      "slot": "dinner",
+      "days": "TU,FR,SU",
+      "title": "Soya curry + roti",
+      "protein_g": 26,
+      "details": "35 g soya chunks (dry weight) in a veg curry, 1 roti, 100 g curd."
+    },
+    {
+      "slot": "dinner",
+      "days": "WE,SA",
+      "title": "Moong khichdi + raita",
+      "protein_g": 27,
+      "details": "50 g moong dal + 20 g rice with plenty of veg, 150 g hung-curd raita, 1 tsp ghee. Light for a late dinner."
+    }
+  ],
+  "drink_course": {
+    "label": "Warm ginger-cinnamon tea",
+    "emoji": "☕",
+    "start": "2026-12-06",
+    "time": "07:30",
+    "days": 3,
+    "recipe": "Crush 1 inch ginger + 1 small cinnamon stick in 1½ cups water, boil, simmer 7–8 min until ~1 cup is left. Off the heat, stir in 1 tsp jaggery, strain, drink warm."
+  },
+  "water": {
+    "times": [
+      "07:00",
+      "10:30",
+      "13:30",
+      "16:00",
+      "18:45",
+      "20:45"
+    ],
+    "ml": 500,
+    "goal": "2.5–3 litres"
+  },
+  "walk": {
+    "label": "Daily walk",
+    "time": "18:00",
+    "minutes": 30,
+    "details": "30 minutes, easy pace."
+  }
+}
