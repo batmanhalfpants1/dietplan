@@ -53,7 +53,14 @@
   "meals": [
     {
       "slot": "breakfast",
-      "days": "MO,WE,FR,SA",
+      "days": "MO,FR",
+      "title": "Muesli bowl + 2 boiled eggs",
+      "protein_g": 24,
+      "details": "40 g unsweetened muesli with 1 glass Calci Milk, a bowl of fruit salad (about 150 g, no sugar added) and 2 boiled eggs."
+    },
+    {
+      "slot": "breakfast",
+      "days": "WE,SA",
       "title": "Egg omelette + roti",
       "protein_g": 22,
       "details": "1 whole egg + 3 egg whites with onion, tomato and spinach in ½ tsp oil. 1 multigrain roti and 7 almonds on the side."
@@ -67,10 +74,24 @@
     },
     {
       "slot": "lunch",
-      "days": "MO,TU,WE,TH,FR,SA,SU",
+      "days": "MO,WE,SA",
       "title": "Dal + paneer/tofu sabzi",
       "protein_g": 27,
       "details": "1 katori dal, 2 multigrain rotis, 70 g low-fat paneer or tofu sabzi (alternate them), big salad, about 1 tsp oil or ghee."
+    },
+    {
+      "slot": "lunch",
+      "days": "TU,TH",
+      "title": "Rajma bowl",
+      "protein_g": 29,
+      "details": "1 katori rajma, ½ cup brown rice, 150 g hung-curd raita, big salad."
+    },
+    {
+      "slot": "lunch",
+      "days": "SU,FR",
+      "title": "Dal khichdi + raita",
+      "protein_g": 27,
+      "details": "50 g dal + 30 g rice with plenty of veg, 150 g hung-curd raita, 1 tsp ghee."
     },
     {
       "slot": "snack",
@@ -88,24 +109,38 @@
     },
     {
       "slot": "dinner",
-      "days": "MO,TH",
-      "title": "Moong dal + tofu bhurji",
-      "protein_g": 22,
-      "details": "1 katori moong dal, 100 g tofu bhurji with veg, 1 roti, about 1 tsp oil."
+      "days": "SU,FR",
+      "title": "Paneer bhurji + roti",
+      "protein_g": 21,
+      "details": "100 g low-fat paneer bhurji with onion and tomato in about 1 tsp oil, 1 roti, side salad."
     },
     {
       "slot": "dinner",
-      "days": "TU,FR,SU",
+      "days": "MO",
       "title": "Soya curry + roti",
       "protein_g": 26,
       "details": "35 g soya chunks (dry weight) in a veg curry, 1 roti, 100 g curd."
     },
     {
       "slot": "dinner",
-      "days": "WE,SA",
+      "days": "TU",
       "title": "Moong khichdi + raita",
       "protein_g": 27,
       "details": "50 g moong dal + 20 g rice with plenty of veg, 150 g hung-curd raita, 1 tsp ghee. Light for a late dinner."
+    },
+    {
+      "slot": "dinner",
+      "days": "WE,SA",
+      "title": "Whey shake",
+      "protein_g": 24,
+      "details": "1 scoop whey protein in water or milk. Light dinner: add a fruit or a handful of nuts if you're still hungry."
+    },
+    {
+      "slot": "dinner",
+      "days": "TH",
+      "title": "Moong dal + tofu bhurji",
+      "protein_g": 22,
+      "details": "1 katori moong dal, 100 g tofu bhurji with veg, 1 roti, about 1 tsp oil."
     }
   ],
   "drink_course": {
